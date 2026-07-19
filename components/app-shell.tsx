@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Plus } from "lucide-react";
+import { UserButton } from "@clerk/nextjs";
 import {
   Drawer,
   DrawerContent,
@@ -10,42 +11,45 @@ import {
   DrawerDescription,
 } from "@/components/ui/drawer";
 import { TabBar, type TabId } from "@/components/tab-bar";
+import { Starfield } from "@/components/starfield";
+import { GlobeScene } from "@/components/globe/globe-scene";
 import { StatsContent } from "@/components/sheets/stats";
 import { CollectionsContent } from "@/components/sheets/collections";
 import { AddContent } from "@/components/sheets/add";
+import { CountryContent } from "@/components/sheets/country";
+import { MarksProvider, type Marks } from "@/lib/marks-store";
+import countries from "@/data/countries.json";
 
 type SheetId = "stats" | "collections" | "add";
 
 const sheetChrome =
-  "data-[swipe-direction=down]:rounded-t-[1.75rem] data-[swipe-direction=down]:border-t-0 bg-background";
+  "data-[swipe-direction=down]:rounded-t-[1.75rem] data-[swipe-direction=down]:border-t-0 bg-background sm:max-w-md sm:mx-auto";
 
 function Sheet({
-  id,
   title,
   description,
   open,
   onOpenChange,
   children,
 }: {
-  id: SheetId;
   title: string;
-  description: string;
+  description?: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   children: React.ReactNode;
 }) {
   return (
     <Drawer open={open} onOpenChange={onOpenChange} showSwipeHandle>
-      <DrawerContent
-        aria-describedby={undefined}
-        className={sheetChrome}
-        data-sheet={id}
-      >
+      <DrawerContent className={sheetChrome}>
         <DrawerHeader className="px-5 pt-2 text-left group-data-[swipe-axis=y]/drawer-popup:text-left">
           <DrawerTitle className="font-display text-2xl font-semibold tracking-tight">
             {title}
           </DrawerTitle>
-          <DrawerDescription>{description}</DrawerDescription>
+          {description ? (
+            <DrawerDescription>{description}</DrawerDescription>
+          ) : (
+            <DrawerDescription className="sr-only">{title}</DrawerDescription>
+          )}
         </DrawerHeader>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-[max(env(safe-area-inset-bottom),1.5rem)] pt-5">
           {children}
@@ -55,60 +59,101 @@ function Sheet({
   );
 }
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({ initialMarks }: { initialMarks: Marks }) {
   const [sheet, setSheet] = useState<SheetId | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+
+  const selectedCountry = useMemo(
+    () => countries.find((c) => c.iso2 === selected) ?? null,
+    [selected],
+  );
 
   const closeIfWas = (id: SheetId) => (open: boolean) =>
     setSheet((current) => (open ? id : current === id ? null : current));
 
   return (
-    <div className="relative min-h-dvh">
-      {/* the globe lives here, always mounted */}
-      {children}
+    <MarksProvider initialMarks={initialMarks}>
+      <div className="relative min-h-dvh bg-space">
+        <Starfield />
+        <GlobeScene onCountryTap={setSelected} />
 
-      <button
-        type="button"
-        aria-label="Add a place"
-        onClick={() => setSheet("add")}
-        className="fixed bottom-24 right-5 z-40 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-float transition-transform hover:scale-105 active:scale-95"
-      >
-        <Plus className="size-6" strokeWidth={2.5} aria-hidden />
-      </button>
+        {/* top bar */}
+        <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-center justify-between px-5 pt-[max(env(safe-area-inset-top),1.25rem)]">
+          <span className="font-display text-xl font-semibold tracking-tight text-white">
+            Atlas
+          </span>
+          <div className="pointer-events-auto">
+            <UserButton
+              appearance={{
+                elements: { avatarBox: "size-9 ring-2 ring-white/20" },
+              }}
+            />
+          </div>
+        </header>
 
-      <TabBar
-        active={sheet === "add" ? "globe" : (sheet ?? "globe")}
-        onSelect={(tab: TabId) => setSheet(tab === "globe" ? null : tab)}
-      />
+        <button
+          type="button"
+          aria-label="Add a place"
+          onClick={() => setSheet("add")}
+          className="fixed bottom-24 right-5 z-40 flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-float transition-transform hover:scale-105 active:scale-95"
+        >
+          <Plus className="size-6" strokeWidth={2.5} aria-hidden />
+        </button>
 
-      <Sheet
-        id="stats"
-        title="Your numbers"
-        description="They'll get big. Promise."
-        open={sheet === "stats"}
-        onOpenChange={closeIfWas("stats")}
-      >
-        <StatsContent />
-      </Sheet>
+        <TabBar
+          active={sheet === "add" ? "globe" : (sheet ?? "globe")}
+          onSelect={(tab: TabId) => setSheet(tab === "globe" ? null : tab)}
+        />
 
-      <Sheet
-        id="collections"
-        title="Collections"
-        description="Badges you earn just by having been places."
-        open={sheet === "collections"}
-        onOpenChange={closeIfWas("collections")}
-      >
-        <CollectionsContent />
-      </Sheet>
+        <Sheet
+          title="Your numbers"
+          description="They'll get big. Promise."
+          open={sheet === "stats"}
+          onOpenChange={closeIfWas("stats")}
+        >
+          <StatsContent />
+        </Sheet>
 
-      <Sheet
-        id="add"
-        title="Add a place"
-        description="Log a country or city in two taps."
-        open={sheet === "add"}
-        onOpenChange={closeIfWas("add")}
-      >
-        <AddContent />
-      </Sheet>
-    </div>
+        <Sheet
+          title="Collections"
+          description="Badges you earn just by having been places."
+          open={sheet === "collections"}
+          onOpenChange={closeIfWas("collections")}
+        >
+          <CollectionsContent />
+        </Sheet>
+
+        <Sheet
+          title="Add a place"
+          description="Log a country in two taps."
+          open={sheet === "add"}
+          onOpenChange={closeIfWas("add")}
+        >
+          <AddContent
+            onPick={(iso2) => {
+              setSheet(null);
+              setSelected(iso2);
+            }}
+          />
+        </Sheet>
+
+        <Sheet
+          title={selectedCountry?.name ?? ""}
+          description={selectedCountry?.continent}
+          open={selected !== null}
+          onOpenChange={(open) => {
+            if (!open) setSelected(null);
+          }}
+        >
+          {selectedCountry && (
+            <CountryContent
+              iso2={selectedCountry.iso2}
+              name={selectedCountry.name}
+              onDone={() => setSelected(null)}
+            />
+          )}
+        </Sheet>
+      </div>
+    </MarksProvider>
   );
 }

@@ -1,0 +1,1052 @@
+[
+ {
+  "iso2": "AF",
+  "name": "Afghanistan",
+  "continent": "Asia",
+  "pop": 34124811
+ },
+ {
+  "iso2": "AL",
+  "name": "Albania",
+  "continent": "Europe",
+  "pop": 3047987
+ },
+ {
+  "iso2": "DZ",
+  "name": "Algeria",
+  "continent": "Africa",
+  "pop": 40969443
+ },
+ {
+  "iso2": "AO",
+  "name": "Angola",
+  "continent": "Africa",
+  "pop": 29310273
+ },
+ {
+  "iso2": "AQ",
+  "name": "Antarctica",
+  "continent": "Antarctica",
+  "pop": 4050
+ },
+ {
+  "iso2": "AR",
+  "name": "Argentina",
+  "continent": "South America",
+  "pop": 44293293
+ },
+ {
+  "iso2": "AM",
+  "name": "Armenia",
+  "continent": "Asia",
+  "pop": 3045191
+ },
+ {
+  "iso2": "AU",
+  "name": "Australia",
+  "continent": "Oceania",
+  "pop": 23232413
+ },
+ {
+  "iso2": "AT",
+  "name": "Austria",
+  "continent": "Europe",
+  "pop": 8754413
+ },
+ {
+  "iso2": "AZ",
+  "name": "Azerbaijan",
+  "continent": "Asia",
+  "pop": 9961396
+ },
+ {
+  "iso2": "BS",
+  "name": "Bahamas",
+  "continent": "North America",
+  "pop": 329988
+ },
+ {
+  "iso2": "BD",
+  "name": "Bangladesh",
+  "continent": "Asia",
+  "pop": 157826578
+ },
+ {
+  "iso2": "BY",
+  "name": "Belarus",
+  "continent": "Europe",
+  "pop": 9549747
+ },
+ {
+  "iso2": "BE",
+  "name": "Belgium",
+  "continent": "Europe",
+  "pop": 11491346
+ },
+ {
+  "iso2": "BZ",
+  "name": "Belize",
+  "continent": "North America",
+  "pop": 360346
+ },
+ {
+  "iso2": "BJ",
+  "name": "Benin",
+  "continent": "Africa",
+  "pop": 11038805
+ },
+ {
+  "iso2": "BT",
+  "name": "Bhutan",
+  "continent": "Asia",
+  "pop": 758288
+ },
+ {
+  "iso2": "BO",
+  "name": "Bolivia",
+  "continent": "South America",
+  "pop": 11138234
+ },
+ {
+  "iso2": "BA",
+  "name": "Bosnia and Herz.",
+  "continent": "Europe",
+  "pop": 3856181
+ },
+ {
+  "iso2": "BW",
+  "name": "Botswana",
+  "continent": "Africa",
+  "pop": 2214858
+ },
+ {
+  "iso2": "BR",
+  "name": "Brazil",
+  "continent": "South America",
+  "pop": 207353391
+ },
+ {
+  "iso2": "BN",
+  "name": "Brunei",
+  "continent": "Asia",
+  "pop": 443593
+ },
+ {
+  "iso2": "BG",
+  "name": "Bulgaria",
+  "continent": "Europe",
+  "pop": 7101510
+ },
+ {
+  "iso2": "BF",
+  "name": "Burkina Faso",
+  "continent": "Africa",
+  "pop": 20107509
+ },
+ {
+  "iso2": "BI",
+  "name": "Burundi",
+  "continent": "Africa",
+  "pop": 11466756
+ },
+ {
+  "iso2": "KH",
+  "name": "Cambodia",
+  "continent": "Asia",
+  "pop": 16204486
+ },
+ {
+  "iso2": "CM",
+  "name": "Cameroon",
+  "continent": "Africa",
+  "pop": 24994885
+ },
+ {
+  "iso2": "CA",
+  "name": "Canada",
+  "continent": "North America",
+  "pop": 35623680
+ },
+ {
+  "iso2": "CF",
+  "name": "Central African Rep.",
+  "continent": "Africa",
+  "pop": 5625118
+ },
+ {
+  "iso2": "TD",
+  "name": "Chad",
+  "continent": "Africa",
+  "pop": 12075985
+ },
+ {
+  "iso2": "CL",
+  "name": "Chile",
+  "continent": "South America",
+  "pop": 17789267
+ },
+ {
+  "iso2": "CN",
+  "name": "China",
+  "continent": "Asia",
+  "pop": 1379302771
+ },
+ {
+  "iso2": "CO",
+  "name": "Colombia",
+  "continent": "South America",
+  "pop": 47698524
+ },
+ {
+  "iso2": "CG",
+  "name": "Congo",
+  "continent": "Africa",
+  "pop": 4954674
+ },
+ {
+  "iso2": "CR",
+  "name": "Costa Rica",
+  "continent": "North America",
+  "pop": 4930258
+ },
+ {
+  "iso2": "CI",
+  "name": "Côte d'Ivoire",
+  "continent": "Africa",
+  "pop": 24184810
+ },
+ {
+  "iso2": "HR",
+  "name": "Croatia",
+  "continent": "Europe",
+  "pop": 4292095
+ },
+ {
+  "iso2": "CU",
+  "name": "Cuba",
+  "continent": "North America",
+  "pop": 11147407
+ },
+ {
+  "iso2": "CY",
+  "name": "Cyprus",
+  "continent": "Asia",
+  "pop": 1221549
+ },
+ {
+  "iso2": "CZ",
+  "name": "Czechia",
+  "continent": "Europe",
+  "pop": 10674723
+ },
+ {
+  "iso2": "CD",
+  "name": "Dem. Rep. Congo",
+  "continent": "Africa",
+  "pop": 83301151
+ },
+ {
+  "iso2": "DK",
+  "name": "Denmark",
+  "continent": "Europe",
+  "pop": 5605948
+ },
+ {
+  "iso2": "DJ",
+  "name": "Djibouti",
+  "continent": "Africa",
+  "pop": 865267
+ },
+ {
+  "iso2": "DO",
+  "name": "Dominican Rep.",
+  "continent": "North America",
+  "pop": 10734247
+ },
+ {
+  "iso2": "EC",
+  "name": "Ecuador",
+  "continent": "South America",
+  "pop": 16290913
+ },
+ {
+  "iso2": "EG",
+  "name": "Egypt",
+  "continent": "Africa",
+  "pop": 97041072
+ },
+ {
+  "iso2": "SV",
+  "name": "El Salvador",
+  "continent": "North America",
+  "pop": 6172011
+ },
+ {
+  "iso2": "GQ",
+  "name": "Eq. Guinea",
+  "continent": "Africa",
+  "pop": 778358
+ },
+ {
+  "iso2": "ER",
+  "name": "Eritrea",
+  "continent": "Africa",
+  "pop": 5918919
+ },
+ {
+  "iso2": "EE",
+  "name": "Estonia",
+  "continent": "Europe",
+  "pop": 1251581
+ },
+ {
+  "iso2": "ET",
+  "name": "Ethiopia",
+  "continent": "Africa",
+  "pop": 105350020
+ },
+ {
+  "iso2": "FK",
+  "name": "Falkland Is.",
+  "continent": "South America",
+  "pop": 2931
+ },
+ {
+  "iso2": "FJ",
+  "name": "Fiji",
+  "continent": "Oceania",
+  "pop": 920938
+ },
+ {
+  "iso2": "FI",
+  "name": "Finland",
+  "continent": "Europe",
+  "pop": 5491218
+ },
+ {
+  "iso2": "TF",
+  "name": "Fr. S. Antarctic Lands",
+  "continent": "Seven seas (open ocean)",
+  "pop": 140
+ },
+ {
+  "iso2": "FR",
+  "name": "France",
+  "continent": "Europe",
+  "pop": 67106161
+ },
+ {
+  "iso2": "GA",
+  "name": "Gabon",
+  "continent": "Africa",
+  "pop": 1772255
+ },
+ {
+  "iso2": "GM",
+  "name": "Gambia",
+  "continent": "Africa",
+  "pop": 2051363
+ },
+ {
+  "iso2": "GE",
+  "name": "Georgia",
+  "continent": "Asia",
+  "pop": 4926330
+ },
+ {
+  "iso2": "DE",
+  "name": "Germany",
+  "continent": "Europe",
+  "pop": 80594017
+ },
+ {
+  "iso2": "GH",
+  "name": "Ghana",
+  "continent": "Africa",
+  "pop": 27499924
+ },
+ {
+  "iso2": "GR",
+  "name": "Greece",
+  "continent": "Europe",
+  "pop": 10768477
+ },
+ {
+  "iso2": "GL",
+  "name": "Greenland",
+  "continent": "North America",
+  "pop": 57713
+ },
+ {
+  "iso2": "GT",
+  "name": "Guatemala",
+  "continent": "North America",
+  "pop": 15460732
+ },
+ {
+  "iso2": "GN",
+  "name": "Guinea",
+  "continent": "Africa",
+  "pop": 12413867
+ },
+ {
+  "iso2": "GW",
+  "name": "Guinea-Bissau",
+  "continent": "Africa",
+  "pop": 1792338
+ },
+ {
+  "iso2": "GY",
+  "name": "Guyana",
+  "continent": "South America",
+  "pop": 737718
+ },
+ {
+  "iso2": "HT",
+  "name": "Haiti",
+  "continent": "North America",
+  "pop": 10646714
+ },
+ {
+  "iso2": "HN",
+  "name": "Honduras",
+  "continent": "North America",
+  "pop": 9038741
+ },
+ {
+  "iso2": "HU",
+  "name": "Hungary",
+  "continent": "Europe",
+  "pop": 9850845
+ },
+ {
+  "iso2": "IS",
+  "name": "Iceland",
+  "continent": "Europe",
+  "pop": 339747
+ },
+ {
+  "iso2": "IN",
+  "name": "India",
+  "continent": "Asia",
+  "pop": 1281935911
+ },
+ {
+  "iso2": "ID",
+  "name": "Indonesia",
+  "continent": "Asia",
+  "pop": 260580739
+ },
+ {
+  "iso2": "IR",
+  "name": "Iran",
+  "continent": "Asia",
+  "pop": 82021564
+ },
+ {
+  "iso2": "IQ",
+  "name": "Iraq",
+  "continent": "Asia",
+  "pop": 39192111
+ },
+ {
+  "iso2": "IE",
+  "name": "Ireland",
+  "continent": "Europe",
+  "pop": 5011102
+ },
+ {
+  "iso2": "IL",
+  "name": "Israel",
+  "continent": "Asia",
+  "pop": 8299706
+ },
+ {
+  "iso2": "IT",
+  "name": "Italy",
+  "continent": "Europe",
+  "pop": 62137802
+ },
+ {
+  "iso2": "JM",
+  "name": "Jamaica",
+  "continent": "North America",
+  "pop": 2990561
+ },
+ {
+  "iso2": "JP",
+  "name": "Japan",
+  "continent": "Asia",
+  "pop": 126451398
+ },
+ {
+  "iso2": "JO",
+  "name": "Jordan",
+  "continent": "Asia",
+  "pop": 10248069
+ },
+ {
+  "iso2": "KZ",
+  "name": "Kazakhstan",
+  "continent": "Asia",
+  "pop": 18556698
+ },
+ {
+  "iso2": "KE",
+  "name": "Kenya",
+  "continent": "Africa",
+  "pop": 47615739
+ },
+ {
+  "iso2": "XK",
+  "name": "Kosovo",
+  "continent": "Europe",
+  "pop": 1895250
+ },
+ {
+  "iso2": "KW",
+  "name": "Kuwait",
+  "continent": "Asia",
+  "pop": 2875422
+ },
+ {
+  "iso2": "KG",
+  "name": "Kyrgyzstan",
+  "continent": "Asia",
+  "pop": 5789122
+ },
+ {
+  "iso2": "LA",
+  "name": "Laos",
+  "continent": "Asia",
+  "pop": 7126706
+ },
+ {
+  "iso2": "LV",
+  "name": "Latvia",
+  "continent": "Europe",
+  "pop": 1944643
+ },
+ {
+  "iso2": "LB",
+  "name": "Lebanon",
+  "continent": "Asia",
+  "pop": 6229794
+ },
+ {
+  "iso2": "LS",
+  "name": "Lesotho",
+  "continent": "Africa",
+  "pop": 1958042
+ },
+ {
+  "iso2": "LR",
+  "name": "Liberia",
+  "continent": "Africa",
+  "pop": 4689021
+ },
+ {
+  "iso2": "LY",
+  "name": "Libya",
+  "continent": "Africa",
+  "pop": 6653210
+ },
+ {
+  "iso2": "LT",
+  "name": "Lithuania",
+  "continent": "Europe",
+  "pop": 2823859
+ },
+ {
+  "iso2": "LU",
+  "name": "Luxembourg",
+  "continent": "Europe",
+  "pop": 594130
+ },
+ {
+  "iso2": "MK",
+  "name": "Macedonia",
+  "continent": "Europe",
+  "pop": 2103721
+ },
+ {
+  "iso2": "MG",
+  "name": "Madagascar",
+  "continent": "Africa",
+  "pop": 25054161
+ },
+ {
+  "iso2": "MW",
+  "name": "Malawi",
+  "continent": "Africa",
+  "pop": 19196246
+ },
+ {
+  "iso2": "MY",
+  "name": "Malaysia",
+  "continent": "Asia",
+  "pop": 31381992
+ },
+ {
+  "iso2": "ML",
+  "name": "Mali",
+  "continent": "Africa",
+  "pop": 17885245
+ },
+ {
+  "iso2": "MR",
+  "name": "Mauritania",
+  "continent": "Africa",
+  "pop": 3758571
+ },
+ {
+  "iso2": "MX",
+  "name": "Mexico",
+  "continent": "North America",
+  "pop": 124574795
+ },
+ {
+  "iso2": "MD",
+  "name": "Moldova",
+  "continent": "Europe",
+  "pop": 3474121
+ },
+ {
+  "iso2": "MN",
+  "name": "Mongolia",
+  "continent": "Asia",
+  "pop": 3068243
+ },
+ {
+  "iso2": "ME",
+  "name": "Montenegro",
+  "continent": "Europe",
+  "pop": 642550
+ },
+ {
+  "iso2": "MA",
+  "name": "Morocco",
+  "continent": "Africa",
+  "pop": 33986655
+ },
+ {
+  "iso2": "MZ",
+  "name": "Mozambique",
+  "continent": "Africa",
+  "pop": 26573706
+ },
+ {
+  "iso2": "MM",
+  "name": "Myanmar",
+  "continent": "Asia",
+  "pop": 55123814
+ },
+ {
+  "iso2": "NA",
+  "name": "Namibia",
+  "continent": "Africa",
+  "pop": 2484780
+ },
+ {
+  "iso2": "NP",
+  "name": "Nepal",
+  "continent": "Asia",
+  "pop": 29384297
+ },
+ {
+  "iso2": "NL",
+  "name": "Netherlands",
+  "continent": "Europe",
+  "pop": 17084719
+ },
+ {
+  "iso2": "NC",
+  "name": "New Caledonia",
+  "continent": "Oceania",
+  "pop": 279070
+ },
+ {
+  "iso2": "NZ",
+  "name": "New Zealand",
+  "continent": "Oceania",
+  "pop": 4510327
+ },
+ {
+  "iso2": "NI",
+  "name": "Nicaragua",
+  "continent": "North America",
+  "pop": 6025951
+ },
+ {
+  "iso2": "NE",
+  "name": "Niger",
+  "continent": "Africa",
+  "pop": 19245344
+ },
+ {
+  "iso2": "NG",
+  "name": "Nigeria",
+  "continent": "Africa",
+  "pop": 190632261
+ },
+ {
+  "iso2": "KP",
+  "name": "North Korea",
+  "continent": "Asia",
+  "pop": 25248140
+ },
+ {
+  "iso2": "NO",
+  "name": "Norway",
+  "continent": "Europe",
+  "pop": 5320045
+ },
+ {
+  "iso2": "OM",
+  "name": "Oman",
+  "continent": "Asia",
+  "pop": 3424386
+ },
+ {
+  "iso2": "PK",
+  "name": "Pakistan",
+  "continent": "Asia",
+  "pop": 204924861
+ },
+ {
+  "iso2": "PS",
+  "name": "Palestine",
+  "continent": "Asia",
+  "pop": 4543126
+ },
+ {
+  "iso2": "PA",
+  "name": "Panama",
+  "continent": "North America",
+  "pop": 3753142
+ },
+ {
+  "iso2": "PG",
+  "name": "Papua New Guinea",
+  "continent": "Oceania",
+  "pop": 6909701
+ },
+ {
+  "iso2": "PY",
+  "name": "Paraguay",
+  "continent": "South America",
+  "pop": 6943739
+ },
+ {
+  "iso2": "PE",
+  "name": "Peru",
+  "continent": "South America",
+  "pop": 31036656
+ },
+ {
+  "iso2": "PH",
+  "name": "Philippines",
+  "continent": "Asia",
+  "pop": 104256076
+ },
+ {
+  "iso2": "PL",
+  "name": "Poland",
+  "continent": "Europe",
+  "pop": 38476269
+ },
+ {
+  "iso2": "PT",
+  "name": "Portugal",
+  "continent": "Europe",
+  "pop": 10839514
+ },
+ {
+  "iso2": "PR",
+  "name": "Puerto Rico",
+  "continent": "North America",
+  "pop": 3351827
+ },
+ {
+  "iso2": "QA",
+  "name": "Qatar",
+  "continent": "Asia",
+  "pop": 2314307
+ },
+ {
+  "iso2": "RO",
+  "name": "Romania",
+  "continent": "Europe",
+  "pop": 21529967
+ },
+ {
+  "iso2": "RU",
+  "name": "Russia",
+  "continent": "Europe",
+  "pop": 142257519
+ },
+ {
+  "iso2": "RW",
+  "name": "Rwanda",
+  "continent": "Africa",
+  "pop": 11901484
+ },
+ {
+  "iso2": "SS",
+  "name": "S. Sudan",
+  "continent": "Africa",
+  "pop": 13026129
+ },
+ {
+  "iso2": "SA",
+  "name": "Saudi Arabia",
+  "continent": "Asia",
+  "pop": 28571770
+ },
+ {
+  "iso2": "SN",
+  "name": "Senegal",
+  "continent": "Africa",
+  "pop": 14668522
+ },
+ {
+  "iso2": "RS",
+  "name": "Serbia",
+  "continent": "Europe",
+  "pop": 7111024
+ },
+ {
+  "iso2": "SL",
+  "name": "Sierra Leone",
+  "continent": "Africa",
+  "pop": 6163195
+ },
+ {
+  "iso2": "SK",
+  "name": "Slovakia",
+  "continent": "Europe",
+  "pop": 5445829
+ },
+ {
+  "iso2": "SI",
+  "name": "Slovenia",
+  "continent": "Europe",
+  "pop": 1972126
+ },
+ {
+  "iso2": "SB",
+  "name": "Solomon Is.",
+  "continent": "Oceania",
+  "pop": 647581
+ },
+ {
+  "iso2": "SO",
+  "name": "Somalia",
+  "continent": "Africa",
+  "pop": 7531386
+ },
+ {
+  "iso2": "ZA",
+  "name": "South Africa",
+  "continent": "Africa",
+  "pop": 54841552
+ },
+ {
+  "iso2": "KR",
+  "name": "South Korea",
+  "continent": "Asia",
+  "pop": 51181299
+ },
+ {
+  "iso2": "ES",
+  "name": "Spain",
+  "continent": "Europe",
+  "pop": 48958159
+ },
+ {
+  "iso2": "LK",
+  "name": "Sri Lanka",
+  "continent": "Asia",
+  "pop": 22409381
+ },
+ {
+  "iso2": "SD",
+  "name": "Sudan",
+  "continent": "Africa",
+  "pop": 37345935
+ },
+ {
+  "iso2": "SR",
+  "name": "Suriname",
+  "continent": "South America",
+  "pop": 591919
+ },
+ {
+  "iso2": "SZ",
+  "name": "Swaziland",
+  "continent": "Africa",
+  "pop": 1467152
+ },
+ {
+  "iso2": "SE",
+  "name": "Sweden",
+  "continent": "Europe",
+  "pop": 9960487
+ },
+ {
+  "iso2": "CH",
+  "name": "Switzerland",
+  "continent": "Europe",
+  "pop": 8236303
+ },
+ {
+  "iso2": "SY",
+  "name": "Syria",
+  "continent": "Asia",
+  "pop": 18028549
+ },
+ {
+  "iso2": "TW",
+  "name": "Taiwan",
+  "continent": "Asia",
+  "pop": 23508428
+ },
+ {
+  "iso2": "TJ",
+  "name": "Tajikistan",
+  "continent": "Asia",
+  "pop": 8468555
+ },
+ {
+  "iso2": "TZ",
+  "name": "Tanzania",
+  "continent": "Africa",
+  "pop": 53950935
+ },
+ {
+  "iso2": "TH",
+  "name": "Thailand",
+  "continent": "Asia",
+  "pop": 68414135
+ },
+ {
+  "iso2": "TL",
+  "name": "Timor-Leste",
+  "continent": "Asia",
+  "pop": 1291358
+ },
+ {
+  "iso2": "TG",
+  "name": "Togo",
+  "continent": "Africa",
+  "pop": 7965055
+ },
+ {
+  "iso2": "TT",
+  "name": "Trinidad and Tobago",
+  "continent": "North America",
+  "pop": 1218208
+ },
+ {
+  "iso2": "TN",
+  "name": "Tunisia",
+  "continent": "Africa",
+  "pop": 11403800
+ },
+ {
+  "iso2": "TR",
+  "name": "Turkey",
+  "continent": "Asia",
+  "pop": 80845215
+ },
+ {
+  "iso2": "TM",
+  "name": "Turkmenistan",
+  "continent": "Asia",
+  "pop": 5351277
+ },
+ {
+  "iso2": "UG",
+  "name": "Uganda",
+  "continent": "Africa",
+  "pop": 39570125
+ },
+ {
+  "iso2": "UA",
+  "name": "Ukraine",
+  "continent": "Europe",
+  "pop": 44033874
+ },
+ {
+  "iso2": "AE",
+  "name": "United Arab Emirates",
+  "continent": "Asia",
+  "pop": 6072475
+ },
+ {
+  "iso2": "GB",
+  "name": "United Kingdom",
+  "continent": "Europe",
+  "pop": 64769452
+ },
+ {
+  "iso2": "US",
+  "name": "United States of America",
+  "continent": "North America",
+  "pop": 326625791
+ },
+ {
+  "iso2": "UY",
+  "name": "Uruguay",
+  "continent": "South America",
+  "pop": 3360148
+ },
+ {
+  "iso2": "UZ",
+  "name": "Uzbekistan",
+  "continent": "Asia",
+  "pop": 29748859
+ },
+ {
+  "iso2": "VU",
+  "name": "Vanuatu",
+  "continent": "Oceania",
+  "pop": 282814
+ },
+ {
+  "iso2": "VE",
+  "name": "Venezuela",
+  "continent": "South America",
+  "pop": 31304016
+ },
+ {
+  "iso2": "VN",
+  "name": "Vietnam",
+  "continent": "Asia",
+  "pop": 96160163
+ },
+ {
+  "iso2": "EH",
+  "name": "W. Sahara",
+  "continent": "Africa",
+  "pop": 603253
+ },
+ {
+  "iso2": "YE",
+  "name": "Yemen",
+  "continent": "Asia",
+  "pop": 28036829
+ },
+ {
+  "iso2": "ZM",
+  "name": "Zambia",
+  "continent": "Africa",
+  "pop": 15972000
+ },
+ {
+  "iso2": "ZW",
+  "name": "Zimbabwe",
+  "continent": "Africa",
+  "pop": 13805084
+ }
+]
