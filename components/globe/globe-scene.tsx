@@ -5,6 +5,8 @@ import { preload } from "react-dom";
 import dynamic from "next/dynamic";
 import type { GlobeMethods } from "react-globe.gl";
 import { useMarks } from "@/lib/marks-store";
+import { countryAt, type CountryFeature } from "@/lib/geo";
+import countries from "@/data/countries.json";
 
 const GlobeInner = dynamic(() => import("./globe-inner"), {
   ssr: false,
@@ -22,15 +24,24 @@ function GlobeSkeleton() {
   );
 }
 
-type CountryFeature = {
-  properties: { iso2: string; name: string; continent: string };
+type MicroCountry = {
+  iso2: string;
+  name: string;
+  lat: number;
+  lng: number;
 };
+
+// microstates with no polygon at this resolution — rendered as tappable dots
+const microCountries = countries.filter(
+  (c): c is typeof c & MicroCountry => "lat" in c && c.lat != null,
+);
 
 const COLORS = {
   visited: "#ff5a5f",
   wishlist: "#ffb454",
   land: "#10476b",
   landHover: "#1c5f8a",
+  microDot: "#4a89ad",
   landStroke: "rgba(255,255,255,0.25)",
   side: "rgba(2,13,22,0.6)",
   ocean: "#031f31",
@@ -50,6 +61,17 @@ export function GlobeScene({
   const [features, setFeatures] = useState<CountryFeature[]>([]);
   const [hovered, setHovered] = useState<string | null>(null);
   const { marks } = useMarks();
+  // set when a layer handler consumes a click, so the globe-level fallback
+  // doesn't fire twice for the same tap
+  const lastLayerClick = useRef(0);
+
+  // globe.gl fires its click callbacks while the native click is still
+  // propagating; opening the sheet synchronously makes the drawer treat that
+  // same click as an outside-press and instantly dismiss itself. Defer the
+  // open until the event has fully finished.
+  const tapCountry = (iso2: string) => {
+    setTimeout(() => onCountryTap(iso2), 0);
+  };
 
   useEffect(() => {
     const el = containerRef.current;
@@ -140,7 +162,34 @@ export function GlobeScene({
             }
           }}
           onPolygonClick={(feat) => {
-            onCountryTap((feat as CountryFeature).properties.iso2);
+            lastLayerClick.current = Date.now();
+            tapCountry((feat as CountryFeature).properties.iso2);
+          }}
+          pointsData={microCountries}
+          pointLat={(d) => (d as MicroCountry).lat}
+          pointLng={(d) => (d as MicroCountry).lng}
+          pointColor={(d) => {
+            const status = marks[(d as MicroCountry).iso2];
+            return status ? COLORS[status] : COLORS.microDot;
+          }}
+          pointAltitude={0.012}
+          pointRadius={0.4}
+          onPointClick={(d) => {
+            lastLayerClick.current = Date.now();
+            tapCountry((d as MicroCountry).iso2);
+          }}
+          onPointHover={(d) => {
+            if (containerRef.current) {
+              containerRef.current.style.cursor = d ? "pointer" : "grab";
+            }
+          }}
+          onGlobeClick={({ lat, lng }) => {
+            // deterministic fallback: the polygon layer's own click detection
+            // can miss (stale hover raycast while auto-rotating), so resolve
+            // the tapped country from coordinates ourselves
+            if (Date.now() - lastLayerClick.current < 400) return;
+            const feat = countryAt(lat, lng, features);
+            if (feat) tapCountry(feat.properties.iso2);
           }}
         />
       )}
