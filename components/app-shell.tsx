@@ -71,11 +71,22 @@ export function AppShell({ initialMarks }: { initialMarks: Marks }) {
   const closeIfWas = (id: SheetId) => (open: boolean) =>
     setSheet((current) => (open ? id : current === id ? null : current));
 
+  // switching from an open sheet to the country sheet must wait out the
+  // in-flight click, or the new sheet reads it as an outside-press and
+  // instantly dismisses itself (same mechanism as globe taps)
+  const jumpToCountry = (iso2: string) => {
+    setSheet(null);
+    setTimeout(() => setSelected(iso2), 0);
+  };
+
   return (
     <MarksProvider initialMarks={initialMarks}>
       <div className="relative min-h-dvh bg-space">
         <Starfield />
-        <GlobeScene onCountryTap={setSelected} />
+        <GlobeScene
+          onCountryTap={setSelected}
+          paused={sheet !== null || selected !== null}
+        />
 
         {/* top bar */}
         <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-center justify-between px-5 pt-[max(env(safe-area-inset-top),1.25rem)]">
@@ -111,7 +122,7 @@ export function AppShell({ initialMarks }: { initialMarks: Marks }) {
           open={sheet === "stats"}
           onOpenChange={closeIfWas("stats")}
         >
-          <StatsContent />
+          <StatsContent onPickCountry={jumpToCountry} />
         </Sheet>
 
         <Sheet
@@ -129,12 +140,7 @@ export function AppShell({ initialMarks }: { initialMarks: Marks }) {
           open={sheet === "add"}
           onOpenChange={closeIfWas("add")}
         >
-          <AddContent
-            onPick={(iso2) => {
-              setSheet(null);
-              setSelected(iso2);
-            }}
-          />
+          <AddContent onPick={jumpToCountry} />
         </Sheet>
 
         <Sheet

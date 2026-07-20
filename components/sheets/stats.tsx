@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+/* eslint-disable @next/next/no-img-element -- tiny local SVG flags, next/image adds nothing */
 import { useMarks } from "@/lib/marks-store";
 import { computeStats } from "@/lib/stats";
 import { CountUp } from "@/components/stats/count-up";
@@ -51,28 +52,56 @@ function CountryDots({ marks }: { marks: Record<string, string> }) {
   );
 }
 
-/** 10×10 grid of "people" — filled cells ≈ % of world population met. */
-function PopulationGrid({ percent }: { percent: number }) {
-  const filled = Math.round(percent);
+function FlagChip({
+  iso2,
+  name,
+  tone,
+  onClick,
+}: {
+  iso2: string;
+  name: string;
+  tone: "visited" | "wishlist";
+  onClick: () => void;
+}) {
   return (
-    <div className="mt-5 grid w-fit grid-cols-10 gap-[5px]" aria-hidden>
-      {Array.from({ length: 100 }, (_, i) => (
-        <span
-          key={i}
-          className={cn(
-            "size-[9px] rounded-full",
-            i < filled ? "bg-mint" : "bg-cloud",
-          )}
-        />
-      ))}
-    </div>
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        "flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-sm font-medium transition-colors",
+        tone === "visited"
+          ? "bg-coral-tint hover:bg-coral/20"
+          : "bg-amber-tint hover:bg-amber/25",
+      )}
+    >
+      <img
+        src={`/flags/${iso2.toLowerCase()}.svg`}
+        alt=""
+        width={22}
+        height={22}
+        loading="lazy"
+        className="size-[22px] rounded-full"
+      />
+      {name}
+    </button>
   );
 }
 
-export function StatsContent() {
+export function StatsContent({
+  onPickCountry,
+}: {
+  onPickCountry: (iso2: string) => void;
+}) {
   const { marks } = useMarks();
   const stats = useMemo(() => computeStats(marks), [marks]);
   const empty = stats.count === 0;
+
+  const { visited, wishlisted } = useMemo(() => {
+    return {
+      visited: countries.filter((c) => marks[c.iso2] === "visited"),
+      wishlisted: countries.filter((c) => marks[c.iso2] === "wishlist"),
+    };
+  }, [marks]);
 
   return (
     <div className="flex flex-col gap-4 pb-2">
@@ -99,6 +128,46 @@ export function StatsContent() {
         <CountryDots marks={marks} />
       </Tile>
 
+      {/* the collection — tappable flags */}
+      {(visited.length > 0 || wishlisted.length > 0) && (
+        <Tile>
+          <p className="text-sm font-medium text-muted-foreground">
+            Your countries
+          </p>
+          {visited.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {visited.map((c) => (
+                <FlagChip
+                  key={c.iso2}
+                  iso2={c.iso2}
+                  name={c.name}
+                  tone="visited"
+                  onClick={() => onPickCountry(c.iso2)}
+                />
+              ))}
+            </div>
+          )}
+          {wishlisted.length > 0 && (
+            <>
+              <p className="mt-5 text-sm font-medium text-muted-foreground">
+                On the wishlist
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {wishlisted.map((c) => (
+                  <FlagChip
+                    key={c.iso2}
+                    iso2={c.iso2}
+                    name={c.name}
+                    tone="wishlist"
+                    onClick={() => onPickCountry(c.iso2)}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+        </Tile>
+      )}
+
       {/* continents */}
       <Tile>
         <div className="flex items-baseline justify-between">
@@ -118,28 +187,6 @@ export function StatsContent() {
             The map fills in color as you go.
           </p>
         )}
-      </Tile>
-
-      {/* population */}
-      <Tile>
-        <div className="flex items-baseline justify-between">
-          <p className="text-sm font-medium text-muted-foreground">
-            Humanity met
-          </p>
-          <p className="font-display text-2xl font-semibold text-mint">
-            <CountUp
-              target={stats.populationPercent}
-              decimals={stats.populationPercent < 10 ? 1 : 0}
-              suffix="%"
-            />
-          </p>
-        </div>
-        <PopulationGrid percent={stats.populationPercent} />
-        <p className="mt-3 text-sm text-muted-foreground">
-          {empty
-            ? "Share of the world's population living in countries you've seen."
-            : "of the world's population lives in countries you've been to."}
-        </p>
       </Tile>
 
       {/* traveler rank */}

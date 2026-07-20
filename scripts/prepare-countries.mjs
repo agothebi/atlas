@@ -72,12 +72,15 @@ for (const f of raw.features) {
     console.warn(`skipping ${p.ADMIN} (no ISO code)`);
     continue;
   }
+  // Natural Earth tags subantarctic islands as "Seven seas (open ocean)"
+  const continent =
+    p.CONTINENT === "Seven seas (open ocean)" ? "Antarctica" : p.CONTINENT;
   features.push({
     type: "Feature",
     properties: {
       iso2,
       name: p.NAME,
-      continent: p.CONTINENT,
+      continent,
     },
     geometry: f.geometry,
   });
@@ -87,7 +90,7 @@ for (const f of raw.features) {
     byIso.set(iso2, {
       iso2,
       name: p.NAME,
-      continent: p.CONTINENT,
+      continent,
       pop,
     });
   } else {

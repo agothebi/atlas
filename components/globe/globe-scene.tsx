@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { preload } from "react-dom";
 import dynamic from "next/dynamic";
 import type { GlobeMethods } from "react-globe.gl";
@@ -41,22 +41,31 @@ const COLORS = {
   wishlist: "#ffb454",
   land: "#10476b",
   landHover: "#1c5f8a",
-  microDot: "#4a89ad",
   landStroke: "rgba(255,255,255,0.25)",
   side: "rgba(2,13,22,0.6)",
   ocean: "#031f31",
   atmosphere: "#2596be",
+  microDot: "#4a89ad",
 } as const;
+
+// stable accessors — new function identities make globe.gl redo layer work
+const strokeColor = () => COLORS.landStroke;
+const sideColor = () => COLORS.side;
+const pointLat = (d: object) => (d as MicroCountry).lat;
+const pointLng = (d: object) => (d as MicroCountry).lng;
 
 export function GlobeScene({
   onCountryTap,
+  paused,
 }: {
   onCountryTap: (iso2: string) => void;
+  paused: boolean;
 }) {
   preload("/data/countries.geojson", { as: "fetch", crossOrigin: "anonymous" });
 
   const globeRef = useRef<GlobeMethods | undefined>(undefined);
   const containerRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(paused);
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   const [features, setFeatures] = useState<CountryFeature[]>([]);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -65,13 +74,20 @@ export function GlobeScene({
   // doesn't fire twice for the same tap
   const lastLayerClick = useRef(0);
 
-  // globe.gl fires its click callbacks while the native click is still
-  // propagating; opening the sheet synchronously makes the drawer treat that
-  // same click as an outside-press and instantly dismiss itself. Defer the
-  // open until the event has fully finished.
-  const tapCountry = (iso2: string) => {
-    setTimeout(() => onCountryTap(iso2), 0);
-  };
+  // A sheet over the globe = stop the render loop. The overlay blurs the
+  // canvas; a live WebGL feed under a backdrop-filter wrecks mobile perf
+  // (janky sheet, broken touch scrolling).
+  useEffect(() => {
+    pausedRef.current = paused;
+    const globe = globeRef.current;
+    if (!globe) return;
+    if (paused) globe.pauseAnimation();
+    else globe.resumeAnimation();
+  }, [paused]);
+
+  // while a sheet covers the globe, suppress any lingering hover highlight
+  // (it otherwise reads as a stuck "selection" after the sheet closes)
+  const shownHover = paused ? null : hovered;
 
   useEffect(() => {
     const el = containerRef.current;
@@ -99,14 +115,88 @@ export function GlobeScene({
     };
   }, []);
 
+  // globe.gl fires its click callbacks while the native click is still
+  // propagating; opening the sheet synchronously makes the drawer treat that
+  // same click as an outside-press and instantly dismiss itself. Defer the
+  // open until the event has fully finished.
+  const tapCountry = useCallback(
+    (iso2: string) => {
+      setTimeout(() => onCountryTap(iso2), 0);
+    },
+    [onCountryTap],
+  );
+
   const capColor = useMemo(() => {
     return (feat: object) => {
       const { iso2 } = (feat as CountryFeature).properties;
       const status = marks[iso2];
       if (status) return COLORS[status];
-      return hovered === iso2 ? COLORS.landHover : COLORS.land;
+      return shownHover === iso2 ? COLORS.landHover : COLORS.land;
     };
-  }, [marks, hovered]);
+  }, [marks, shownHover]);
+
+  const pointColor = useMemo(() => {
+    return (d: object) => {
+      const status = marks[(d as MicroCountry).iso2];
+      return status ? COLORS[status] : COLORS.microDot;
+    };
+  }, [marks]);
+
+  const handleGlobeReady = useCallback(() => {
+    const globe = globeRef.current;
+    if (!globe) return;
+    globe.pointOfView({ lat: 22, lng: 10, altitude: 2.1 }, 0);
+    const controls = globe.controls();
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.4;
+    controls.enablePan = false;
+    // pause the idle spin once the user grabs the globe
+    controls.addEventListener("start", () => {
+      controls.autoRotate = false;
+    });
+    if (pausedRef.current) globe.pauseAnimation();
+  }, []);
+
+  const handlePolygonHover = useCallback((feat: object | null) => {
+    setHovered(feat ? (feat as CountryFeature).properties.iso2 : null);
+    if (containerRef.current) {
+      containerRef.current.style.cursor = feat ? "pointer" : "grab";
+    }
+  }, []);
+
+  const handlePolygonClick = useCallback(
+    (feat: object) => {
+      lastLayerClick.current = Date.now();
+      tapCountry((feat as CountryFeature).properties.iso2);
+    },
+    [tapCountry],
+  );
+
+  const handlePointClick = useCallback(
+    (d: object) => {
+      lastLayerClick.current = Date.now();
+      tapCountry((d as MicroCountry).iso2);
+    },
+    [tapCountry],
+  );
+
+  const handlePointHover = useCallback((d: object | null) => {
+    if (containerRef.current) {
+      containerRef.current.style.cursor = d ? "pointer" : "grab";
+    }
+  }, []);
+
+  const handleGlobeClick = useCallback(
+    ({ lat, lng }: { lat: number; lng: number }) => {
+      // deterministic fallback: the polygon layer's own click detection can
+      // miss (stale hover raycast while auto-rotating), so resolve the
+      // tapped country from coordinates ourselves
+      if (Date.now() - lastLayerClick.current < 400) return;
+      const feat = countryAt(lat, lng, features);
+      if (feat) tapCountry(feat.properties.iso2);
+    },
+    [features, tapCountry],
+  );
 
   return (
     <div ref={containerRef} className="absolute inset-0">
@@ -131,64 +221,27 @@ export function GlobeScene({
           backgroundColor="rgba(0,0,0,0)"
           globeImageUrl={null}
           oceanColor={COLORS.ocean}
-          onGlobeReady={() => {
-            const globe = globeRef.current;
-            if (!globe) return;
-            globe.pointOfView({ lat: 22, lng: 10, altitude: 2.1 }, 0);
-            const controls = globe.controls();
-            controls.autoRotate = true;
-            controls.autoRotateSpeed = 0.4;
-            controls.enablePan = false;
-            // pause the idle spin once the user grabs the globe
-            controls.addEventListener("start", () => {
-              controls.autoRotate = false;
-            });
-          }}
+          onGlobeReady={handleGlobeReady}
           showAtmosphere
           atmosphereColor={COLORS.atmosphere}
           atmosphereAltitude={0.18}
           polygonsData={features}
           polygonCapColor={capColor}
-          polygonSideColor={() => COLORS.side}
-          polygonStrokeColor={() => COLORS.landStroke}
+          polygonSideColor={sideColor}
+          polygonStrokeColor={strokeColor}
           polygonAltitude={0.008}
           polygonsTransitionDuration={0}
-          onPolygonHover={(feat) => {
-            setHovered(feat ? (feat as CountryFeature).properties.iso2 : null);
-            if (containerRef.current) {
-              containerRef.current.style.cursor = feat ? "pointer" : "grab";
-            }
-          }}
-          onPolygonClick={(feat) => {
-            lastLayerClick.current = Date.now();
-            tapCountry((feat as CountryFeature).properties.iso2);
-          }}
+          onPolygonHover={handlePolygonHover}
+          onPolygonClick={handlePolygonClick}
           pointsData={microCountries}
-          pointLat={(d) => (d as MicroCountry).lat}
-          pointLng={(d) => (d as MicroCountry).lng}
-          pointColor={(d) => {
-            const status = marks[(d as MicroCountry).iso2];
-            return status ? COLORS[status] : COLORS.microDot;
-          }}
+          pointLat={pointLat}
+          pointLng={pointLng}
+          pointColor={pointColor}
           pointAltitude={0.0095}
           pointRadius={0.4}
-          onPointClick={(d) => {
-            lastLayerClick.current = Date.now();
-            tapCountry((d as MicroCountry).iso2);
-          }}
-          onPointHover={(d) => {
-            if (containerRef.current) {
-              containerRef.current.style.cursor = d ? "pointer" : "grab";
-            }
-          }}
-          onGlobeClick={({ lat, lng }) => {
-            // deterministic fallback: the polygon layer's own click detection
-            // can miss (stale hover raycast while auto-rotating), so resolve
-            // the tapped country from coordinates ourselves
-            if (Date.now() - lastLayerClick.current < 400) return;
-            const feat = countryAt(lat, lng, features);
-            if (feat) tapCountry(feat.properties.iso2);
-          }}
+          onPointClick={handlePointClick}
+          onPointHover={handlePointHover}
+          onGlobeClick={handleGlobeClick}
         />
       )}
     </div>
