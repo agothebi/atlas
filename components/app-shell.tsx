@@ -18,6 +18,7 @@ import { CollectionsContent } from "@/components/sheets/collections";
 import { AddContent } from "@/components/sheets/add";
 import { CountryContent } from "@/components/sheets/country";
 import { MarksProvider, type Marks } from "@/lib/marks-store";
+import { cn } from "@/lib/utils";
 import countries from "@/data/countries.json";
 
 type SheetId = "stats" | "collections" | "add";
@@ -30,17 +31,20 @@ function Sheet({
   description,
   open,
   onOpenChange,
+  tall = false,
   children,
 }: {
   title: string;
   description?: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** fixed height — content changes never resize the sheet (e.g. search) */
+  tall?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <Drawer open={open} onOpenChange={onOpenChange} showSwipeHandle>
-      <DrawerContent className={sheetChrome}>
+      <DrawerContent className={cn(sheetChrome, tall && "h-[72dvh]")}>
         <DrawerHeader className="px-5 pt-2 text-left group-data-[swipe-axis=y]/drawer-popup:text-left">
           <DrawerTitle className="font-display text-2xl font-semibold tracking-tight">
             {title}
@@ -51,7 +55,13 @@ function Sheet({
             <DrawerDescription className="sr-only">{title}</DrawerDescription>
           )}
         </DrawerHeader>
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-[max(env(safe-area-inset-bottom),1.5rem)] pt-5">
+        <div
+          className="min-h-0 flex-1 overflow-y-auto px-5 pb-[max(env(safe-area-inset-bottom),1.5rem)] pt-5"
+          // swipe-to-dismiss must belong to the handle/header only; gestures
+          // that start in the content area are for scrolling, full stop
+          onPointerDownCapture={(e) => e.stopPropagation()}
+          onTouchStartCapture={(e) => e.stopPropagation()}
+        >
           {children}
         </div>
       </DrawerContent>
@@ -139,6 +149,7 @@ export function AppShell({ initialMarks }: { initialMarks: Marks }) {
           description="Log a country in two taps."
           open={sheet === "add"}
           onOpenChange={closeIfWas("add")}
+          tall
         >
           <AddContent onPick={jumpToCountry} />
         </Sheet>

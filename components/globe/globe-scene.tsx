@@ -66,6 +66,14 @@ export function GlobeScene({
   const globeRef = useRef<GlobeMethods | undefined>(undefined);
   const containerRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(paused);
+  const draggingRef = useRef(false);
+  // touch devices have no hover concept — a finger drag would paint a trail
+  // of highlighted countries across its path
+  const [coarsePointer] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(pointer: coarse)").matches,
+  );
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
   const [features, setFeatures] = useState<CountryFeature[]>([]);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -81,8 +89,16 @@ export function GlobeScene({
     pausedRef.current = paused;
     const globe = globeRef.current;
     if (!globe) return;
-    if (paused) globe.pauseAnimation();
-    else globe.resumeAnimation();
+    if (paused) {
+      globe.pauseAnimation();
+      return;
+    }
+    // resume only after the sheet's exit animation has finished — resuming
+    // mid-slide makes the close animation janky on phones
+    const t = setTimeout(() => {
+      if (!pausedRef.current) globeRef.current?.resumeAnimation();
+    }, 550);
+    return () => clearTimeout(t);
   }, [paused]);
 
   // while a sheet covers the globe, suppress any lingering hover highlight
@@ -145,24 +161,40 @@ export function GlobeScene({
   const handleGlobeReady = useCallback(() => {
     const globe = globeRef.current;
     if (!globe) return;
+    // phones report devicePixelRatio 3 — rendering at 3x is the single
+    // biggest mobile GPU cost; 2x is visually indistinguishable here
+    globe.renderer().setPixelRatio(Math.min(window.devicePixelRatio, 2));
     globe.pointOfView({ lat: 22, lng: 10, altitude: 2.1 }, 0);
     const controls = globe.controls();
     controls.autoRotate = true;
     controls.autoRotateSpeed = 0.4;
     controls.enablePan = false;
-    // pause the idle spin once the user grabs the globe
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.1;
+    controls.rotateSpeed = 0.9;
     controls.addEventListener("start", () => {
+      // pause the idle spin once the user grabs the globe, and suppress
+      // hover work while dragging
       controls.autoRotate = false;
+      draggingRef.current = true;
+      setHovered(null);
+    });
+    controls.addEventListener("end", () => {
+      draggingRef.current = false;
     });
     if (pausedRef.current) globe.pauseAnimation();
   }, []);
 
-  const handlePolygonHover = useCallback((feat: object | null) => {
-    setHovered(feat ? (feat as CountryFeature).properties.iso2 : null);
-    if (containerRef.current) {
-      containerRef.current.style.cursor = feat ? "pointer" : "grab";
-    }
-  }, []);
+  const handlePolygonHover = useCallback(
+    (feat: object | null) => {
+      if (coarsePointer || draggingRef.current) return;
+      setHovered(feat ? (feat as CountryFeature).properties.iso2 : null);
+      if (containerRef.current) {
+        containerRef.current.style.cursor = feat ? "pointer" : "grab";
+      }
+    },
+    [coarsePointer],
+  );
 
   const handlePolygonClick = useCallback(
     (feat: object) => {
@@ -180,11 +212,15 @@ export function GlobeScene({
     [tapCountry],
   );
 
-  const handlePointHover = useCallback((d: object | null) => {
-    if (containerRef.current) {
-      containerRef.current.style.cursor = d ? "pointer" : "grab";
-    }
-  }, []);
+  const handlePointHover = useCallback(
+    (d: object | null) => {
+      if (coarsePointer || draggingRef.current) return;
+      if (containerRef.current) {
+        containerRef.current.style.cursor = d ? "pointer" : "grab";
+      }
+    },
+    [coarsePointer],
+  );
 
   const handleGlobeClick = useCallback(
     ({ lat, lng }: { lat: number; lng: number }) => {

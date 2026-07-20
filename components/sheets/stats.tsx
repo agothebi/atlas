@@ -67,22 +67,21 @@ function FlagChip({
     <button
       type="button"
       onClick={onClick}
+      title={name}
+      aria-label={name}
       className={cn(
-        "flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-sm font-medium transition-colors",
-        tone === "visited"
-          ? "bg-coral-tint hover:bg-coral/20"
-          : "bg-amber-tint hover:bg-amber/25",
+        "rounded-full transition-transform hover:scale-110 active:scale-95",
+        tone === "wishlist" && "ring-2 ring-amber ring-offset-2 ring-offset-card",
       )}
     >
       <img
         src={`/flags/${iso2.toLowerCase()}.svg`}
         alt=""
-        width={22}
-        height={22}
+        width={36}
+        height={36}
         loading="lazy"
-        className="size-[22px] rounded-full"
+        className="size-9 rounded-full"
       />
-      {name}
     </button>
   );
 }
@@ -135,7 +134,7 @@ export function StatsContent({
             Your countries
           </p>
           {visited.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-4 flex flex-wrap gap-2.5">
               {visited.map((c) => (
                 <FlagChip
                   key={c.iso2}
@@ -152,7 +151,7 @@ export function StatsContent({
               <p className="mt-5 text-sm font-medium text-muted-foreground">
                 On the wishlist
               </p>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap gap-2.5">
                 {wishlisted.map((c) => (
                   <FlagChip
                     key={c.iso2}
@@ -165,6 +164,9 @@ export function StatsContent({
               </div>
             </>
           )}
+          <p className="mt-4 text-xs text-muted-foreground">
+            Tap a flag to see the country.
+          </p>
         </Tile>
       )}
 
