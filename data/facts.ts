@@ -18,7 +18,7 @@ export const countryFacts: Record<string, string> = {
   CU: "Cuba's classic cars aren't nostalgia — they're necessity turned icon.",
   CZ: "Czechia drinks the most beer per person on Earth. Every year. It's not close.",
   DE: "Germany has over 1,500 kinds of sausage.",
-  DK: "Lego is Danish — 'leg godt' means 'play well'.",
+  DK: "Lego is Danish : 'leg godt' means 'play well'.",
   EC: "Ecuador is named after a line on the map. It delivers.",
   EG: "The Great Pyramid was already 2,000 years old when Cleopatra was born.",
   ES: "Spain sits on the Greenwich meridian but runs on Central European Time — hence the 10pm dinners.",

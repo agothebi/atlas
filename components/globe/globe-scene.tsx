@@ -151,10 +151,8 @@ export function GlobeScene({
           polygonCapColor={capColor}
           polygonSideColor={() => COLORS.side}
           polygonStrokeColor={() => COLORS.landStroke}
-          polygonAltitude={(feat) =>
-            hovered === (feat as CountryFeature).properties.iso2 ? 0.02 : 0.008
-          }
-          polygonsTransitionDuration={250}
+          polygonAltitude={0.008}
+          polygonsTransitionDuration={0}
           onPolygonHover={(feat) => {
             setHovered(feat ? (feat as CountryFeature).properties.iso2 : null);
             if (containerRef.current) {
@@ -172,7 +170,7 @@ export function GlobeScene({
             const status = marks[(d as MicroCountry).iso2];
             return status ? COLORS[status] : COLORS.microDot;
           }}
-          pointAltitude={0.012}
+          pointAltitude={0.0095}
           pointRadius={0.4}
           onPointClick={(d) => {
             lastLayerClick.current = Date.now();
